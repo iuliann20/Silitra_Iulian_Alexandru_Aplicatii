@@ -1,0 +1,23 @@
+services:
+  orderservice:
+    image: ${DOCKER_REGISTRY-}orderservice
+    build:
+      context: .
+      dockerfile: OrderService/Dockerfile
+    ports:
+      - "8001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__Database: "MGVjFy6QSHXki3MRcapeQPs3hWZcFN+3NWFvtv055j52QnvaYs++9QFrnwsi59TzMqE/2+RNFJ7ePwfXGnR50+URywRbmDbpDQz3M69FPpoGj0HjHl7MV4LfQgS8fmjtfzx0Vzu2JgT6+6LSsHKG+Q=="
+      ConnectionStrings__Redis: "redis:6379"
+      RabbitMq__Host: "rabbitmq"
+      RabbitMq__Username: "guest"
+      RabbitMq__Password: "guest"
+      RabbitMq__VirtualHost: "/"
+    networks:
+      - ecommerce
+
+networks:
+  ecommerce:
+    external: true

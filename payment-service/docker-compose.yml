@@ -1,0 +1,23 @@
+services:
+  paymentservice:
+    image: ${DOCKER_REGISTRY-}paymentservice
+    build:
+      context: .
+      dockerfile: PaymentService/Dockerfile
+    ports:
+      - "9001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__Database: "MGVjFy6QSHXki3MRcapeQPbUfCB2kXjCtnmqTrvzIvH6NjCx3HSNo9W+/nI/WQG02fGWo/eHSHATbDeN7T440dGKVmPBqw9+LaO3MxpGtay9GM9BSFQ9puv1WLEcZOeqTO/UA7cicr+0tQWD/o3ZLw=="
+      ConnectionStrings__Redis: "redis:6379"
+      RabbitMq__Host: "rabbitmq"
+      RabbitMq__Username: "guest"
+      RabbitMq__Password: "guest"
+      RabbitMq__VirtualHost: "/"
+    networks:
+      - ecommerce
+
+networks:
+  ecommerce:
+    external: true

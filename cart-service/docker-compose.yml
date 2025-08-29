@@ -1,0 +1,24 @@
+services:
+  cartservice:
+    image: ${DOCKER_REGISTRY-}cartservice
+    build:
+      context: .
+      dockerfile: CartService/Dockerfile
+    ports:
+      - "7001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__Database: "MGVjFy6QSHXki3MRcapeQGdQl0DiVDrSwJtHUwhYDI+KDMiGoaw7FJvMPtYlSJs8AHR8Wz0kVFR22kxGAX+CMqoEhA+2n/t9xCGzTLO0pIMjPFkMMeacr911sYCQfBP/MoswC6t2KfKfGLagy2rJxg=="
+      ConnectionStrings__Redis: "redis:6379"
+      RabbitMq__Host: "rabbitmq"
+      RabbitMq__Username: "guest"
+      RabbitMq__Password: "guest"
+      RabbitMq__VirtualHost: "/"
+    networks:
+      - ecommerce
+
+networks:
+  ecommerce:
+    external: true
+

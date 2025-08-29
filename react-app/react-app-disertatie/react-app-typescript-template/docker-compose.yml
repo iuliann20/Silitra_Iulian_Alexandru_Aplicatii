@@ -1,0 +1,11 @@
+services:
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ui
+    ports:
+      - "3101:80" # host:container
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped

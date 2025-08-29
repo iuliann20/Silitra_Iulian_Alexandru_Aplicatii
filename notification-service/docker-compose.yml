@@ -1,0 +1,28 @@
+services:
+  notificationservice:
+    image: ${DOCKER_REGISTRY-}notificationservice
+    build:
+      context: .
+      dockerfile: NotificationService/Dockerfile
+    ports:
+      - "2001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__Database: "MGVjFy6QSHXki3MRcapeQPs3hWZcFN+3NWFvtv055j52QnvaYs++9QFrnwsi59TzMqE/2+RNFJ7ePwfXGnR50+URywRbmDbpDQz3M69FPpoGj0HjHl7MV4LfQgS8fmjtfzx0Vzu2JgT6+6LSsHKG+Q=="
+      ConnectionStrings__Redis: "redis:6379"
+      RabbitMq__Host: "rabbitmq"
+      RabbitMq__Username: "guest"
+      RabbitMq__Password: "guest"
+      RabbitMq__VirtualHost: "/"
+      Smtp__Host: smtp4dev
+      Smtp__Port: 25
+      Smtp__EnableSsl: "false"
+      Smtp__FromAddress: "silitra.iulian1997@gmail.com"
+      Smtp__FromName: "ProiectDisertatie Shop"
+    networks:
+      - ecommerce
+
+networks:
+  ecommerce:
+    external: true

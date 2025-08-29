@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Cart Service API</title>
+</head>
+<body>
+    <h1>Test Cart Service Events</h1>
+    
+    <div>
+        <h3>Test ProductCreated Event</h3>
+        <button onclick="testProductCreated()">Send ProductCreated Event</button>
+        <div id="result-product-created"></div>
+    </div>
+
+    <script>
+        async function testProductCreated() {
+            try {
+                const response = await fetch('http://localhost:5178/api/test/publish-product-created', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: '{}'
+                });
+                
+                const resultDiv = document.getElementById('result-product-created');
+                if (response.ok) {
+                    resultDiv.innerHTML = `<p style="color: green;">SUCCESS: ProductCreated event sent! Status: ${response.status}</p>`;
+                    console.log('ProductCreated event sent successfully');
+                } else {
+                    resultDiv.innerHTML = `<p style="color: red;">ERROR: Failed to send event. Status: ${response.status}</p>`;
+                }
+            } catch (error) {
+                const resultDiv = document.getElementById('result-product-created');
+                resultDiv.innerHTML = `<p style="color: red;">ERROR: ${error.message}</p>`;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

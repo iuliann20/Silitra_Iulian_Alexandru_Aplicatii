@@ -1,0 +1,70 @@
+services:
+  userservice:
+    image: ${DOCKER_REGISTRY-}userservice
+    build:
+      context: .
+      dockerfile: UserService/Dockerfile
+    ports:
+      - "5000:8080"              
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Database: "MGVjFy6QSHXki3MRcapeQD+Pukx1RTR+T71/H1J2/m0lA1xgd+yex8l7swd5qN2lXMjHSew2osrL21v3z80Ss19eIhtcfnjj3OmpiuRcaAA9nJ1yCqDyMJvknhE5bCc/WVJLCkA1myhONBGFMYJy8A=="
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: guest
+      RabbitMq__Password: guest
+      RabbitMq__VirtualHost: /
+    depends_on:
+      - sqlserver
+      - rabbitmq
+    networks:
+      - ecommerce
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "ParolaNoua1!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - ecommerce
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - ecommerce
+  
+  smtp4dev:
+    image: rnwood/smtp4dev
+    container_name: smtp4dev
+    ports:
+      - "1000:80"    # UI
+      - "2525:25"    # SMTP
+    networks:
+      - ecommerce
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ecommerce
+
+volumes:
+  sqlserver_data:
+
+networks:
+  ecommerce:
+    external: true
